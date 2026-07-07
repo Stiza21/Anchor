@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anchor</title>
+    <link rel="stylesheet" href="/css/Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="/js/home.js" defer></script>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <!-- Header -->
+        <div th:replace="fragment/header.html :: header"></div>
+
+        <div class="home-container">
+            <!-- Slideshow -->
+            <section class="home-slideshow">
+                <div class="slides-container">
+                    <!-- Slides from laguSlide -->
+                    <div th:each="lagu, iterStat : ${laguSlide}" class="slide"
+                        th:classappend="${iterStat.index == 0} ? 'active' : ''">
+
+                        <!-- Background image with conditional rendering -->
+                        <img th:if="${lagu.gambarLagu != null}" class="slide-bg" th:src="${lagu.getGambarBase64()}"
+                            th:alt="${lagu.judulLagu}">
+                        <img th:unless="${lagu.gambarLagu != null}" class="slide-bg"
+                            th:src="@{/assets/albums/DefaultAlbum.jpg}" alt="Default Album">
+
+                        <div class="slide-overlay"></div>
+                        <div class="slide-content">
+                            <div class="featured-label">
+                                <img class="iconHome" th:src="@{/assets/icons/anchorKuning.svg}">
+                                <span class="label-text">Featured Track</span>
+                            </div>
+                            <h1 class="slide-title" th:text="${lagu.judulLagu}">Song Title</h1>
+                            <p class="slide-artist" th:text="${lagu.namaArtis}">Artist Name</p>
+                            <a th:href="@{/song/{id}(id=${lagu.idLagu})}" class="navigate-btn">
+                                <img class="iconHome" th:src="@{/assets/icons/playHitam.svg}">
+                                <span>See Detail</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide Controls -->
+                <button class="slide-control prev" onclick="prevSlide()">‹</button>
+                <button class="slide-control next" onclick="nextSlide()">›</button>
+
+                <!-- Slide Indicators -->
+                <div class="slide-indicators">
+                    <button th:each="lagu, iterStat : ${laguSlide}"
+                        th:classappend="${iterStat.index == 0} ? 'active' : ''"
+                        th:onclick="'goToSlide(' + ${iterStat.index} + ')'"></button>
+                </div>
+            </section>
+
+            <div class="content-container">
+                <!-- About Section -->
+                <section class="about-section">
+                    <div class="about-card">
+                        <div class="section-header">
+                            <img class="iconHome" th:src="@{/assets/icons/ombakKuning.svg}">
+                            <h2>About Anchor</h2>
+                        </div>
+                        <p class="about-text">
+                            Discover the depths of music with Anchor - your premier destination for exceptional
+                            soundscapes.
+                            From chart-topping hits to hidden gems, we bring you closer to the artists and albums that
+                            define our time.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="chart-section">
+                    <div class="section-header">
+                        <img class="iconHome" th:src="@{/assets/icons/arrowNaikKuning.svg}">
+                        <h2>Top Songs This Week</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="topSongsChart" style="position: relative;"></canvas>
+                    </div>
+                </section>
+
+                <!-- Top Songs List -->
+                <section class="top-songs-section">
+                    <div class="top-songs-list">
+                        <a th:each="lagu, iterStat : ${laguPeringkat}" th:href="@{/song/{id}(id=${lagu.idLagu})}"
+                            class="song-item">
+                            <span class="song-rank" th:text="${iterStat.index + 1}">1</span>
+                            <img class="item-image"
+                                th:src="${lagu.gambarLagu != null ? lagu.getGambarBase64() : '/assets/icons/musicKuning.svg'}"
+                                th:alt="${lagu.judulLagu}">
+                            <div class="item-info">
+                                <div class="item-title" th:text="${lagu.judulLagu}">Song Title</div>
+                                <div class="item-subtitle" th:text="${lagu.namaArtis}">Artist Name</div>
+                            </div>
+                            <span class="song-save" th:text="${lagu.jumlahKoleksi + ' saves'}">0 plays</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Artists Section -->
+                <section class="artists-section">
+                    <div class="section-header">
+                        <img class="iconHome" th:src="@{/assets/icons/artisKuning.svg}">
+                        <h2>Featured Artists</h2>
+                    </div>
+                    <div class="artists-grid">
+                        <a th:each="artist : ${artists}" th:href="@{/artist/{id}(id=${artist.idartis})}"
+                            class="artist-card">
+                            <div class="artist-image-container">
+                                <img class="item-image"
+                                    th:src="${artist.gambarartis != null ? artist.getgambarBase64() : '/assets/icons/artisKuning.svg'}"
+                                    th:alt="${artist.namaartis}">
+                            </div>
+                            <div class="item-title" th:text="${artist.namaartis}">Artist Name</div>
+                            <div class="item-subtitle">Artist</div>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Albums Section -->
+                <section class="albums-section">
+                    <div class="section-header">
+                        <img class="iconHome" th:src="@{/assets/icons/diskKuning.svg}">
+                        <h2>Popular Albums</h2>
+                    </div>
+                    <div class="albums-grid">
+                        <a th:each="album : ${albums}" th:href="@{/album/{id}(id=${album.idAlbum})}" class="album-card">
+                            <div class="album-image-container">
+                                <img class="item-image"
+                                    th:src="${album.sampulAlbum != null ? album.getGambarBase64() : '/assets/icons/diskKuning.svg'}"
+                                    th:alt="${album.judulAlbum}">
+                                <button class="play-btn" onclick="event.preventDefault()">▶</button>
+                            </div>
+                            <div class="item-title" th:text="${album.judulAlbum}">Album Title</div>
+                            <div class="item-subtitle" th:text="${album.namaartis}">Artist</div>
+                            <div class="item-meta" th:text="${album.tanggalrilis.year}">2024</div>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <div id="page-data" th:attr="data-chart-data=${laguPeringkatJson}"></div>
+
+</body>
+
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anchor - Songs List</title>
+    <link rel="stylesheet" th:href="@{/css/Songs.css}">
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+    <link rel="stylesheet" th:href="@{/css/pagination.css}">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <!-- Header -->
+        <div th:replace="fragment/header.html :: header"></div>
+
+        <main class="song-list">
+            <!-- Title Section -->
+            <div class="container-Title">
+                <div class="container-KiriT">
+                    <h1>All Songs</h1>
+                    <p class="song-count" th:text="${listLagu.size()} + ' songs'"></p>
+                </div>
+
+                <div class="container-KananT">
+                    <a th:if="${peran == 'admin'}" th:href="@{/song/add}" class="btn-add-inline">
+                        <img src="/assets/icons/plusHijau.svg" class="add-icon" />
+                        <span>Add Song</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Search & Filter Section -->
+            <div class="container-search">
+                <div class="container-AtasS">
+                    <img th:src="@{/assets/icons/filterKuning.svg}" alt="Filter">
+                </div>
+
+                <form th:action="@{/song}" method="get">
+                    <div class="container-BawahS">
+                        <!-- Search Bar -->
+                        <div class="search-barInner">
+                            <img th:src="@{/assets/icons/searchPutih.svg}" alt="Search">
+                            <input type="text" name="search" placeholder="Song names..." th:value="${currentSearch}" />
+                        </div>
+
+
+                        <div class="select-wrapper">
+                            <select name="artist" class="custom-select">
+                                <option value="">All Artists</option>
+                                <option th:each="artis : ${listArtis}" th:value="${artis.idartis}"
+                                    th:text="${artis.namaartis}" th:selected="${artis.idartis == currentArtist}">
+                                    Artist Name
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Album Select -->
+                        <div class="select-wrapper">
+                            <select name="album" class="custom-select">
+                                <option value="">All Albums</option>
+                                <option th:each="album : ${listAlbum}" th:value="${album.idAlbum}"
+                                    th:text="${album.judulAlbum}" th:selected="${album.idAlbum == currentAlbum}">
+                                    Album Name
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="container-buttons">
+                        <button type="submit" class="btn-apply">
+                            <img th:src="@{/assets/icons/searchPutih.svg}" alt="Search">
+                            <span>Apply</span>
+                        </button>
+                        <button type="button" class="btn-reset" onclick="window.location.href='/song'">
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Song Table -->
+            <div class="container-list">
+                <table class="song-table">
+                    <thead>
+                        <tr class="list-header">
+                            <th>#</th>
+                            <th>Title</th>
+                            <th>Artist</th>
+                            <th>Album</th>
+                            <th>Duration</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- Dynamic Data with Thymeleaf -->
+                        <tr class="list-songs" th:each="lagu, iter : ${listLagu}">
+                            <td th:text="${iter.count}">1</td>
+
+                            <td class="item-songs-title">
+                                <!-- Display custom image if available -->
+                                <img class="pic-songs" th:if="${lagu.gambarLagu != null}"
+                                    th:src="${lagu.getGambarBase64()}" alt="Album Cover">
+
+                                <img class="pic-songs" th:unless="${lagu.gambarLagu != null}"
+                                    th:src="@{/assets/icons/albumBiruMuda.svg}" alt="Default Album Cover">
+
+                                <span th:text="${lagu.judulLagu}">Song Title</span>
+                            </td>
+
+                            <td th:text="${lagu.namaArtis} ?: 'Unknown'">Artist</td>
+                            <td th:text="${lagu.namaAlbum} ?: 'Unknown'">Album</td>
+                            <td th:text="${lagu.durasiFormat}">0:00</td>
+
+                            <td class="item-songs-action">
+                                <a th:href="@{/song/{id}(id=${lagu.idLagu})}" class="btn-detail">
+                                    See Detail
+                                </a>
+                            </td>
+                        </tr>
+
+                        <!-- Empty State -->
+                        <tr th:if="${#lists.isEmpty(listLagu)}">
+                            <td colspan="6" style="text-align: center; padding: 2rem; color: var(--muted-fg);">
+                                No songs available
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pagination" th:if="${totalPages > 0}">
+                    <ul class="page-box">
+                        <li th:each="p : ${#numbers.sequence(1, totalPages)}"
+                            th:classappend="${p == currentPage} ? 'active'">
+                            <a th:href="@{/song(page=${p})}" th:text="${p}"></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>

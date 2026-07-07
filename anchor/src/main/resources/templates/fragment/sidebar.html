@@ -1,0 +1,75 @@
+<!-- SIDEBAR FRAGMENT -->
+<div class="sidebar" th:fragment="sidebar">
+    <div class="logo-section">
+        <img class="logo-icon" th:src="@{/assets/icons/anchorHitam.svg}" alt="Gambar Logo">
+        <div class="logo-text">
+            <h2>Anchor</h2>
+            <p>Music Collection</p>
+        </div>
+    </div>
+
+    <!-- Navigation Menu - Main -->
+    <div class="menu">
+        <!-- Ini kayanya buat nav yang aktif foto imgnya harus pake yang warna hitam, buat yang ga active pake yg biru muda -->
+        <a th:href="@{/home}" class="nav" th:classappend="${page == 'home'} ? ' active' : ''">
+            <img class="icon"
+                th:src="${page == 'home'} ? @{/assets/icons/homeBiruTua.svg} : @{/assets/icons/homeBiruMuda.svg}"
+                alt="Icon Home">
+            <span>Home</span>
+        </a>
+
+        <a th:href="@{/about}" class="nav" th:classappend="${page == 'about'} ? ' active' : ''">
+            <img class="icon"
+                th:src="${page == 'about'} ? @{/assets/icons/aboutBiruTua.svg} : @{/assets/icons/aboutBiruMuda.svg}"
+                alt="Icon About">
+            <span>About</span>
+        </a>
+        <!--pembungkus kalau member-->
+        <div th:if="${peran == 'member' or peran =='admin'}">
+
+            <a th:href="@{/song}" class="nav" th:classappend="${page == 'song'} ? ' active' : ''">
+                <img class="icon"
+                    th:src="${page == 'song'} ? @{/assets/icons/musicBiruTua.svg} : @{/assets/icons/musicBiruMuda.svg}"
+                    alt="Icon Home">
+                <span>Song</span>
+            </a>
+            <a class="nav" th:href="@{/album}" th:classappend="${page == 'album'} ? ' active' : ''">
+                <img class="icon"
+                    th:src="${page == 'album'} ? @{/assets/icons/albumBiruTua.svg} : @{/assets/icons/albumBiruMuda.svg}"
+                    alt="Icon Albums">
+                <span>Albums</span>
+            </a>
+            <a class="nav" th:href="@{/artist}" th:classappend="${page == 'artist'} ? ' active' : ''">
+                <img class="icon"
+                    th:src="${page == 'artist'} ? @{/assets/icons/artisBiruTua.svg} : @{/assets/icons/artisBiruMuda.svg}"
+                    alt="Icon Artists">
+                <span>Artists</span>
+            </a>
+            <a class="nav" th:unless="${peran == 'admin'}" th:href="@{/collection}"
+                th:classappend="${page == 'collection'} ? ' active' : ''">
+                <img class="icon"
+                    th:src="${page == 'collection'} ? @{/assets/icons/koleksiBiruTua.svg} : @{/assets/icons/koleksiBiruMuda.svg}"
+                    alt="Icon My Collection">
+                <span>My Collection</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Admin Menu (Secondary) -->
+    <div class="menu secondary" th:if="${peran == 'admin'}">
+        <a class="nav" th:href="@{/poster}" th:classappend="${page == 'poster'} ? ' active' : ''">
+            <img class="icon" th:src="@{/assets/icons/diskBiruMuda.svg}" alt="Poster Generator">
+            <span>Poster Generator</span>
+        </a>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="profile">
+        <img class="profile-icon" th:src="@{/assets/icons/ProfieHitam.svg}" alt="Profile">
+        <div class="profile-info">
+            <!-- Display nama from model -->
+            <h4 th:text="${nama}">Admiral</h4>
+            <p th:text="${peran}">Guest</p>
+        </div>
+    </div>
+</div>

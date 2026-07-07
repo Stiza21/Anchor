@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/css/artist.css}" />
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+    <link rel="stylesheet" th:href="@{/css/Detail.css}">
+    <title>Artist Detail - Koleksi Lagu</title>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div th:replace="fragment/header.html :: header"></div>
+
+        <div class="artist-detail">
+            <div class="artist-list">
+                <img th:src="${artis.gambarartis != null ? artis.getGambarBase64() : '/assets/artists/DefaultArtis.jpg'}"
+                    th:alt="${artis.namaartis}" class="list-image" />
+
+                <div class="list-overlay">
+                    <div class="list-content">
+                        <p class="list-label">Artist</p>
+                        <h1 class="list-title" th:text="${artis.namaartis}">Artist Name</h1>
+                    </div>
+                </div>
+
+                <a th:href="@{/artist}" class="btn-back">
+                    <span>Back</span>
+                    <img th:src="@{/assets/icons/arrowKuning.svg}" alt="Back" class="back-icon" />
+                </a>
+            </div>
+
+
+            <div class="artist-actions">
+                <button th:if="${peran == 'admin'}" class="btn-del" onclick="confirmDeleteArtist()"
+                    style="margin-left: auto;">
+                    <img class="del-icon" th:src="@{/assets/icons/sampahMerah.svg}">
+                    Remove Artist
+                </button>
+            </div>
+
+            <div class="artist-section">
+                <div class="about-card">
+                    <h2 class="section-title">Bio</h2>
+                    <p class="about-text"
+                        th:text="${artis.bioartis != null ? artis.bioartis : 'No biography available'}">
+                        Artist biography
+                    </p>
+                </div>
+            </div>
+
+            <div class="artist-section">
+                <h2 class="section-title">Albums</h2>
+
+                <!-- Show albums if list is not empty -->
+                <div th:if="${albums != null and !albums.isEmpty()}">
+                    <div class="albums-grid">
+                        <a th:each="album : ${albums}" th:href="@{/album/{id}(id=${album.idAlbum})}" class="album-card">
+                            <div class="album-cover">
+                                <img th:if="${album.sampulAlbum != null}" th:src="${album.getGambarBase64()}"
+                                    th:alt="${album.judulAlbum}" />
+                                <img th:unless="${album.sampulAlbum != null}" th:src="@{/assets/icons/diskKuning.svg}"
+                                    th:alt="${album.judulAlbum}" />
+                            </div>
+                            <div class="album-info">
+                                <h3 class="album-title" th:text="${album.judulAlbum}">Album Title</h3>
+                                <p class="album-year" th:text="${album.tanggalrilis.year}">2024</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Show message if no albums -->
+                <div th:if="${albums == null or albums.isEmpty()}" class="empty-state">
+                    <img th:src="@{/assets/icons/diskBiruMuda.svg}" alt="No albums" class="empty-icon">
+                    <p class="empty-message">Artist hasn't released any albums yet!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS NOTIFICATION -->
+    <div th:if="${success}" class="alert-background" onclick="closeAlert(this)">
+        <div class="alert alert-success" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Success</h3>
+                <button class="alert-close-btn" onclick="closeAlert(this)" type="button">
+                    <img src="/assets/icons/plusBiruMuda.svg" style="rotate: 45deg">
+                </button>
+            </div>
+            <div class="alert-body">
+                <p th:text="${success}">Operation successful!</p>
+            </div>
+            <div class="alert-footer">
+                <button class="alert-btn-close" onclick="closeAlert(this)" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ERROR NOTIFICATION -->
+    <div th:if="${error}" class="alert-background" onclick="closeAlert(this)">
+        <div class="alert alert-error" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Error</h3>
+                <button class="alert-close-btn" onclick="closeAlert(this)" type="button">
+                    <img src="/assets/icons/plusBiruMuda.svg" style="rotate: 45deg">
+                </button>
+            </div>
+            <div class="alert-body">
+                <p th:text="${error}">Operation failed!</p>
+            </div>
+            <div class="alert-footer">
+                <button class="alert-btn-close" onclick="closeAlert(this)" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRMATION MODAL -->
+    <div id="confirmModal" class="alert-background" style="display: none;" onclick="closeConfirmModal()">
+        <div class="alert" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Confirm Delete</h3>
+                <button class="alert-close-btn" onclick="closeConfirmModal()" type="button">
+                    <img src="/assets/icons/plusBiruMuda.svg" style="rotate: 45deg">
+                </button>
+            </div>
+            <div class="alert-body">
+                <p id="confirmMessage">Are you sure?</p>
+            </div>
+            <div class="alert-footer">
+                <button class="btn-cancel" onclick="closeConfirmModal()" type="button">Cancel</button>
+                <button id="confirmButton" class="alert-btn-close" type="button">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        const idArtis = /*[[${artis.idartis}]]*/ 0;
+
+        function closeAlert(element) {
+            const alertBackdrop = element.closest('.alert-background');
+            if (alertBackdrop) {
+                alertBackdrop.remove();
+            }
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function confirmDeleteArtist() {
+            const modal = document.getElementById('confirmModal');
+            const message = document.getElementById('confirmMessage');
+            const confirmBtn = document.getElementById('confirmButton');
+
+            message.textContent = 'Are you sure you want to delete this artist? This will also delete all their albums and songs. This action cannot be undone.';
+
+            confirmBtn.onclick = function () {
+                deleteArtist();
+            };
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function deleteArtist() {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `/artist/${idArtis}/delete`;
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeConfirmModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

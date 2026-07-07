@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/album.css" />
+    <link rel="stylesheet" href="/css/Style.css">
+    <link rel="stylesheet" href="/css/Detail.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <title>Album Detail - Koleksi Lagu</title>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div th:replace="fragment/header.html :: header"></div>
+
+        <!-- DETAIL CONTENT -->
+        <div class="album-detail">
+
+            <!-- section -->
+            <div class="album-section">
+                <!-- Back Button -->
+                <a th:href="@{/album}" class="btn-back">
+                    <span>Back</span>
+                    <img th:src="@{/assets/icons/arrowKuning.svg}" alt="Back" class="back-icon" />
+                </a>
+
+                <div class="album-cover-large">
+                    <img class="item-image"
+                        th:src="${album.sampulAlbum != null ? album.getGambarBase64() : '/assets/icons/diskKuning.svg'}"
+                        th:alt="${album.judulAlbum}">
+                </div>
+
+                <div class="album-info">
+                    <p class="album-label">Album</p>
+                    <h1 class="album-title-large" th:text="${album.judulAlbum}">namaAlbum</h1>
+
+                    <div class="album-meta">
+                        <span th:text="${album.namaartis}">Huntr/x</span>
+                        <span class="dot"></span>
+                        <span th:text="${album.tanggalrilis.year}">2025</span>
+                        <span class="dot"></span>
+                        <span th:text="${listLagu.size() + ' songs'}">2 songs</span>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <button class="btn-play">
+                            <img th:src="@{/assets/icons/playHitam.svg}">
+                            Play Album
+                        </button>
+
+                        <!-- Delete Button - Only for Admin -->
+                        <button th:if="${peran == 'admin'}" class="btn-del" onclick="confirmDeleteAlbum()">
+                            <img class="del-icon" th:src="@{/assets/icons/sampahMerah.svg}">
+                            Remove Album
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRACKLIST -->
+            <div class="tracklist">
+                <div class="track-header">
+                    <div>#</div>
+                    <div>Title</div>
+                    <div>Release Date</div>
+                    <div>Duration</div>
+                    <div>Action</div>
+                </div>
+
+                <div class="track-item" th:each="lagu, iterStat : ${listLagu}">
+                    <div class="track-number" th:text="${iterStat.index + 1}">1</div>
+                    <div class="track-info">
+                        <img class="pic-songs" th:if="${lagu.gambarLagu != null}" th:src="${lagu.getGambarBase64()}"
+                            alt="Lagu cover">
+
+                        <img class="pic-songs" th:unless="${lagu.gambarLagu != null}"
+                            th:src="@{/assets/icons/albumBiruMuda.svg}" alt="Default lagu Cover">
+
+                        <div class="track-box">
+                            <div class="track-title" th:text="${lagu.judulLagu}">EEEE</div>
+                            <div class="track-artist" th:text="${lagu.namaArtis}">Makarelaaa</div>
+                        </div>
+
+                    </div>
+                    <div class="track-date" th:text="${lagu.tanggalRilis}">2004-11-3</div>
+                    <div class="track-duration" th:text="${lagu.getDurasiFormat()}">6:7</div>
+                    <a class="track-add" th:href="@{/song/{id}(id=${lagu.idLagu})}">
+                        <img th:src="@{/assets/icons/plusLingkarKuning.svg}" alt="View Details">
+                    </a>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="album-stats">
+                <div class="stat-card">
+                    <img class="stat-icon" th:src="@{/assets/icons/kalenderKuning.svg}">
+                    <div class="stat-info">
+                        <h4>Released</h4>
+                        <p th:text="${album.tanggalrilis}">2025</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <img class="stat-icon" th:src="@{/assets/icons/musicKuning.svg}">
+                    <div class="stat-info">
+                        <h4>Total Music</h4>
+                        <p th:text="${listLagu.size() + ' songs'}">2 songs</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <img class="stat-icon" th:src="@{/assets/icons/artisKuning.svg}">
+                    <div class="stat-info">
+                        <h4>Artist</h4>
+                        <p th:text="${album.namaartis}">Artist Name</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SUCCESS NOTIFICATION -->
+    <div th:if="${success}" class="alert-background" onclick="closeAlert(this)">
+        <div class="alert alert-success" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Success</h3>
+                <button class="alert-close-btn" onclick="closeAlert(this)" type="button">
+                    <img src="/assets/icons/plusBiruMuda.svg" style="rotate: 45deg">
+                </button>
+            </div>
+            <div class="alert-body">
+                <p th:text="${success}">Operation successful!</p>
+            </div>
+            <div class="alert-footer">
+                <button class="alert-btn-close" onclick="closeAlert(this)" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ERROR NOTIFICATION -->
+    <div th:if="${error}" class="alert-background" onclick="closeAlert(this)">
+        <div class="alert alert-error" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Error</h3>
+                <button class="alert-close-btn" onclick="closeAlert(this)" type="button">
+                    <img src="/assets/icons/plusBiruMuda.svg" style="rotate: 45deg">
+                </button>
+            </div>
+            <div class="alert-body">
+                <p th:text="${error}">Operation failed!</p>
+            </div>
+            <div class="alert-footer">
+                <button class="alert-btn-close" onclick="closeAlert(this)" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRMATION MODAL -->
+    <div id="confirmModal" class="alert-background" style="display: none;" onclick="closeConfirmModal()">
+        <div class="alert" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Confirm Delete</h3>
+                <button class="alert-close-btn" onclick="closeConfirmModal()" type="button">
+                    <img src="/assets/icons/plusBiruMuda.svg" style="rotate: 45deg">
+                </button>
+            </div>
+            <div class="alert-body">
+                <p id="confirmMessage">Are you sure?</p>
+            </div>
+            <div class="alert-footer">
+                <button class="btn-cancel" onclick="closeConfirmModal()" type="button">Cancel</button>
+                <button id="confirmButton" class="alert-btn-close" type="button">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        const idAlbum = /*[[${album.idAlbum}]]*/ 0;
+
+        function closeAlert(element) {
+            const alertBackdrop = element.closest('.alert-background');
+            if (alertBackdrop) {
+                alertBackdrop.remove();
+            }
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function confirmDeleteAlbum() {
+            const modal = document.getElementById('confirmModal');
+            const message = document.getElementById('confirmMessage');
+            const confirmBtn = document.getElementById('confirmButton');
+
+            message.textContent = 'Are you sure you want to delete this album? This will also delete all songs in this album. This action cannot be undone.';
+
+            confirmBtn.onclick = function () {
+                deleteAlbum();
+            };
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function deleteAlbum() {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `/album/${idAlbum}/delete`;
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeConfirmModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

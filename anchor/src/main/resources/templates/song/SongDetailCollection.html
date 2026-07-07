@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Song Detail - From Collection</title>
+    <link rel="stylesheet" href="/css/Style.css">
+    <link rel="stylesheet" href="/css/Songs.css">
+    <link rel="stylesheet" href="/css/Detail.css">
+    <link rel="stylesheet" href="/css/Popup.css">
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div th:replace="fragment/header.html :: header"></div>
+
+        <main class="song-detail-container">
+            <!-- Back button ke collection detail -->
+            <a th:href="@{/collection/{id}(id=${idKoleksi})}" class="btn-back">
+                <span>Back to Collection</span>
+                <img th:src="@{/assets/icons/arrowKuning.svg}" alt="Back" class="back-icon" />
+            </a>
+
+            <section class="song-detail-header">
+                <img class="song-cover"
+                    th:src="${lagu.gambarBase64 != null ? lagu.gambarBase64 : '/assets/icons/musicKuning.svg'}"
+                    alt="${lagu.judulLagu}">
+
+                <div class="song-detail-info">
+                    <p class="song-type">Song</p>
+                    <h1 class="song-title" th:text="${lagu.judulLagu}">Sunset</h1>
+
+                    <div class="song-meta">
+                        <span th:text="${lagu.namaArtis}">The Midnight</span>
+                        <span>•</span>
+                        <span th:text="${lagu.namaAlbum}">Endless Summer</span>
+                        <span>•</span>
+                        <span th:text="${lagu.tanggalRilis != null ? lagu.tanggalRilis.year : '-'}">2016</span>
+                        <span>•</span>
+                        <span th:text="${lagu.durasiFormat}">4:23</span>
+                    </div>
+
+                    <div class="song-actions">
+                        <button class="collection-btn" onclick="openPopup()" type="button">
+                            <img th:src="@{/assets/icons/plusKuning.svg}" alt="">
+                            <h2>Add To Collection</h2>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="song-stats">
+                <div class="stat-card">
+                    <div class="stat-card-detail">
+                        <img th:src="@{/assets/icons/arrowNaikKuning.svg}" alt="">
+                        <div class="stat-card-detail-text">
+                            <h4>Total Saves</h4>
+                            <p class="stat-value" th:text="${lagu.jumlahKoleksi}">67</p>
+                        </div>
+                    </div>
+                    <p class="stat-desc">Trending this week</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-detail">
+                        <img th:src="@{/assets/icons/diskBiruMuda.svg}" alt="">
+                        <div class="stat-card-detail-text">
+                            <h4>Duration</h4>
+                            <p class="stat-value" th:text="${lagu.durasiFormat}">4:23</p>
+                        </div>
+                    </div>
+                    <p class="stat-desc">Perfect length for your playlist</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-detail">
+                        <img th:src="@{/assets/icons/calenderPutih.svg}" alt="">
+                        <div class="stat-card-detail-text">
+                            <h4>Released</h4>
+                            <p class="stat-value" th:text="${lagu.tanggalRilis != null ? lagu.tanggalRilis.year : '-'}">
+                                2016</p>
+                        </div>
+                    </div>
+                    <p class="stat-desc">From the album "<span th:text="${lagu.namaAlbum}">Endless Summer</span>"</p>
+                </div>
+            </section>
+
+            <section class="song-info-section">
+                <h2>Song Information</h2>
+
+                <div class="song-info-grid">
+                    <div>
+                        <p class="label">Title</p>
+                        <p class="value" th:text="${lagu.judulLagu}">Sunset</p>
+                    </div>
+
+                    <div>
+                        <p class="label">Artist</p>
+                        <p class="value" th:text="${lagu.namaArtis}">The Midnight</p>
+                    </div>
+
+                    <div>
+                        <p class="label">Album</p>
+                        <p class="value" th:text="${lagu.namaAlbum}">Endless Summer</p>
+                    </div>
+
+                    <div>
+                        <p class="label">Release Year</p>
+                        <p class="value" th:text="${lagu.tanggalRilis != null ? lagu.tanggalRilis.year : '-'}">2016</p>
+                    </div>
+
+                    <div>
+                        <p class="label">Duration</p>
+                        <p class="value" th:text="${lagu.durasiFormat}">4:23</p>
+                    </div>
+
+                    <div>
+                        <p class="label">Total Saves</p>
+                        <p class="value" th:text="${lagu.jumlahKoleksi}">8.5M</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- POPUP MODAL -->
+    <div id="collectionPopup" class="popup-overlay">
+        <div class="popup-container">
+            <div class="popup-header">
+                <h2>Add to Collection</h2>
+                <button class="popup-close" onclick="closePopup()" type="button">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <form id="collectionForm" th:action="@{/song/add/collection/{idLagu}(idLagu=${lagu.idLagu})}" method="post">
+                <div class="popup-body">
+                    <div th:if="${pilihanKoleksi == null || pilihanKoleksi.isEmpty()}"
+                        style="text-align: center; padding: 2rem 0;">
+                        <p style="color: #9BBEC8; margin-bottom: 1rem; font-size: 1rem;">
+                            You don't have any collections yet.
+                        </p>
+                        <a th:href="@{/collection/add}" class="btn-check">
+                            Create New Collection
+                        </a>
+                    </div>
+
+                    <div th:if="${pilihanKoleksi != null && !pilihanKoleksi.isEmpty()}" class="form-group">
+                        <label for="koleksiSelect">
+                            Select Collection
+                            <span class="required">*</span>
+                        </label>
+                        <select id="koleksiSelect" name="idKoleksi" class="form-select" required>
+                            <option value="">-- Select a Collection --</option>
+                            <option th:each="opsi : ${pilihanKoleksi}" th:value="${opsi.idKoleksi}"
+                                th:text="${opsi.namaKoleksi + (opsi.bisaTambah ? '' : ' (Already Added)')}"
+                                th:disabled="${!opsi.bisaTambah}"
+                                th:classappend="${!opsi.bisaTambah ? 'disabled-option' : ''}">
+                                Collection Name
+                            </option>
+                        </select>
+                        <small style="color: #4F5862; font-size: 0.85rem; display: block; margin-top: 0.5rem;">
+                            Collections marked as "Already Added" contain this song.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="popup-footer" th:if="${pilihanKoleksi != null && !pilihanKoleksi.isEmpty()}">
+                    <button type="button" class="btn-cancel" onclick="closePopup()">Cancel</button>
+                    <button type="submit" class="btn-submit">Add to Collection</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <div th:if="${success}" class="alert-background" onclick="closeAlert(this)">
+        <div class="alert alert-success" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Success</h3>
+                <button class="alert-close-btn" onclick="closeAlert(this)" type="button">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="alert-body">
+                <p th:text="${success}">Song successfully added to collection!</p>
+            </div>
+            <div class="alert-footer">
+                <button class="alert-btn-close" onclick="closeAlert(this)" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIMPLE NOTIFICATION - ERROR -->
+    <div th:if="${error}" class="alert-background" onclick="closeAlert(this)">
+        <div class="alert alert-error" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Error</h3>
+                <button class="alert-close-btn" onclick="closeAlert(this)" type="button">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="alert-body">
+                <p th:text="${error}">Failed to add song to collection.</p>
+            </div>
+            <div class="alert-footer">
+                <button class="alert-btn-close" onclick="closeAlert(this)" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        const idKoleksi = /*[[${idKoleksi}]]*/ 0;
+
+        function openPopup() {
+            const popup = document.getElementById('collectionPopup');
+            if (popup) {
+                popup.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closePopup() {
+            const popup = document.getElementById('collectionPopup');
+            if (popup) {
+                popup.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        window.onclick = function (event) {
+            const popup = document.getElementById('collectionPopup');
+            if (event.target === popup) {
+                closePopup();
+            }
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closePopup();
+            }
+        });
+
+        function closeAlert(element) {
+            const alertBackdrop = element.closest('.alert-background');
+            if (alertBackdrop) {
+                alertBackdrop.remove();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('collectionForm');
+
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    const select = document.getElementById('koleksiSelect');
+
+                    if (select && !select.value) {
+                        e.preventDefault();
+                        alert('Please select a collection');
+                        return false;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

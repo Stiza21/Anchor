@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/css/pembuatPDF.css}">
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <title>Poster Generator - Admin</title>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div th:replace="fragment/header.html :: header"></div>
+
+
+        <div class="pg-header">
+            <h1>
+                <img class="icon" src="/assets/icons/diskBiruMuda.svg" alt="Poster" style="width: 40px; height: 40px;">
+                Poster Generator
+            </h1>
+            <p>Generate a promotional poster for top 10 most collected songs</p>
+        </div>
+
+        <div class="pg-controls">
+            <button class="pg-btn" onclick="window.location.href='/poster/download'">
+                <img src="/assets/icons/diskBiruMuda.svg" alt="Download" style="width: 20px; height: 20px;">
+                Download Poster PDF
+            </button>
+        </div>
+
+        <div class="pg-card">
+            <h2>Top 10 Songs This Week</span></h2>
+            <div class="top-songs-list">
+                <a th:each="lagu, iterStat : ${laguPeringkat}" th:href="@{/song/{id}(id=${lagu.idLagu})}"
+                    class="song-item">
+                    <span class="song-rank" th:text="${iterStat.index + 1}">1</span>
+                    <img class="item-image"
+                        th:src="${lagu.gambarLagu != null ? lagu.getGambarBase64() : '/assets/icons/musicKuning.svg'}"
+                        th:alt="${lagu.judulLagu}">
+                    <div class="item-info">
+                        <div class="item-title" th:text="${lagu.judulLagu}">Song Title</div>
+                        <div class="item-subtitle" th:text="${lagu.namaArtis}">Artist Name</div>
+                    </div>
+                    <span class="song-save" th:text="${lagu.jumlahKoleksi + ' saves'}">0 plays</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

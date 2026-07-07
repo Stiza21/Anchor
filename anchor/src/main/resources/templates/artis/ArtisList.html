@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/css/artist.css}" />
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+    <link rel="stylesheet" th:href="@{/css/Popup.css}">
+    <title>Navbar Member</title>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+    
+    <!-- MAIN -->
+    <div class="main">
+        <div th:replace="fragment/header.html :: header"></div>
+
+        <div class="artist-list-container">
+
+            <div class="section-header">
+                <h2>All Artists</h2>
+                <a th:if="${peran == 'admin'}" th:href="@{/artist/add}" class="btn-add-inline">
+                    <img src="/assets/icons/plusHijau.svg" class="add-icon" />
+                    <span>Add Artist</span>
+                </a>
+            </div>
+            <p class="artist-count" th:text="${artisList.size()} + ' artists available'">0 artists available</p>
+
+            <div class="artists-grid">
+                <!-- Loop through artists list -->
+                <a th:each="artist : ${artisList}" th:href="@{/artist/{id}(id=${artist.idartis})}" class="artist-card">
+                    <div class="artist-image">
+                        <img th:src="${artist.gambarartis != null ? artist.getGambarBase64() : '/assets/icons/artisKuning.svg'}"
+                            th:alt="${artist.namaartis}">
+                    </div>
+                    <div class="artist-info">
+                        <h3 class="artist-name" th:text="${artist.namaartis}">Artist Name</h3>
+                        <p class="artist-followers">Artist</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+    <title>Add New Album</title>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div th:replace="fragment/header.html :: header"></div>
+
+        <div class="form-container">
+            <div class="form-header">
+                <h1>Add New Album</h1>
+                <p>Fill in the details to add a new album to the library</p>
+            </div>
+
+            <form th:action="@{/album/add}" th:object="${albumForm}" method="post" enctype="multipart/form-data"
+                id="albumForm">
+
+                <!-- Album Name with Check Button -->
+                <div class="form-group">
+                    <label for="judulAlbum">Album Name <span class="required">*</span></label>
+                    <div class="input-with-button">
+                        <input type="text" class="form-input" id="judulAlbum" th:field="*{judulAlbum}"
+                            placeholder="Enter album name" required>
+                    </div>
+                    <span class="error-message" th:if="${#fields.hasErrors('judulAlbum')}"
+                        th:errors="*{judulAlbum}"></span>
+                </div>
+
+
+                <!-- Album Cover Upload -->
+                <div class="form-group">
+                    <label>Album Cover</label>
+                    <div class="album-art-upload">
+                        <div class="preview-container">
+                            <img id="previewImageAlbum" src="" alt="Preview">
+                            <span class="no-image-text" id="noImageTextAlbum">No image</span>
+                        </div>
+
+                        <label class="upload-area" id="dropAreaAlbum">
+                            <input type="file" id="judulGambarInput" th:field="*{sampulAlbum}"
+                                accept="image/png, image/jpeg, image/webp" hidden>
+                            <img class="upload-icon" th:src="@{/assets/icons/uploadHijau.svg}" alt="Upload">
+                            <p>Click to upload or drag and drop</p>
+                            <small>PNG, JPG or WEBP (max. 5MB)</small>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Artist Selection -->
+                <div class="form-group">
+                    <label for="idArtisAlbum">Artist <span class="required">*</span></label>
+                    <select class="form-select" id="idArtisAlbum" th:field="*{idArtis}" required>
+                        <option value="">Select Artist</option>
+                        <option th:each="artis : ${listArtis}" th:value="${artis.idartis}" th:text="${artis.namaartis}">
+                            Artist Name
+                        </option>
+                    </select>
+                    <span class="error-message" th:if="${#fields.hasErrors('idArtis')}" th:errors="*{idArtis}"></span>
+                </div>
+
+                <!-- Release Date -->
+                <div class="form-group">
+                    <label for="tanggalRilisAlbum">Release Date <span class="required">*</span></label>
+                    <input type="date" class="form-input" id="tanggalRilisAlbum" name="tanggalRilis"
+                        th:value="${albumForm.tanggalRilis != null ? #temporals.format(albumForm.tanggalRilis, 'yyyy-MM-dd') : ''}"
+                        th:classappend="${#fields.hasErrors('tanggalRilis')} ? 'error' : ''" required>
+                    <div th:if="${#fields.hasErrors('tanggalRilis')}">
+                        <span class="error-message" th:each="err : ${#fields.errors('tanggalRilis')}"
+                            th:text="${err}"></span>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <a th:href="@{/album}" class="btn-cancel">Cancel</a>
+                    <button type="submit" class="btn-submit">Add Album</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script th:src="@{/js/form.js}"></script>
+</body>
+
+</html>

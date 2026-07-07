@@ -1,0 +1,86 @@
+.outer-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 2rem;
+}
+
+.judul {
+    font-size: 70px;
+    color: #C8A255;
+}
+
+.judul>img {
+    max-width: 50px;
+    max-height: 50px;
+    width: 40px;
+    height: 40px;
+}
+
+h1 {
+    font-size: 50px;
+}
+
+.inner-content {
+    border: 0px solid #ddd;
+    height: 50px;
+    line-height: 50px;
+    font-size: 50px;
+    text-transform: uppercase;
+    overflow: hidden;
+}
+
+strong {
+    color: #C8A255;
+    ;
+}
+
+.inner-content span {
+    position: relative;
+    animation: animation 20s ease infinite;
+}
+
+@keyframes animation {
+
+    0%,
+    100% {
+        top: 0;
+    }
+
+    10% {
+        top: 0;
+    }
+
+    20% {
+        top: -50px;
+    }
+
+    30% {
+        top: -50px;
+    }
+
+    40% {
+        top: -100px;
+    }
+
+    50% {
+        top: -100px;
+    }
+
+    60% {
+        top: -150px;
+    }
+
+    70% {
+        top: -150px;
+    }
+
+    80% {
+        top: -200px;
+    }
+
+    90% {
+        top: -200px;
+    }
+}

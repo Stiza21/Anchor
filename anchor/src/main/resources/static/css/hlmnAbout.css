@@ -1,0 +1,304 @@
+
+/*Copied dari template css, disesuaikan untuk hlmn about*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ===== Variables ===== */
+:root {
+    /* Typography */
+    --font-size: 16px;
+    --font-medium: 500;
+    --font-bold: 700;
+
+    /* Colors */
+    --bg: #0A0F14;
+    --fg: #9BBEC8;
+    --card: #1A2C3F;
+    --primary: #C8A255;
+    --primary-fg: #0A0F14;
+    --muted: #1A2C3F;
+    --muted-fg: #4F5862;
+    --border: #2A3F52;
+
+    /* Layout */
+    --radius: 0.625rem;
+    --sidebar-width: 16rem;
+}
+
+.main {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    height: 100vh;
+    background-color: rgb(10, 15, 20);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--fg);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.main h1,
+.main p {
+    color: var(--fg);
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+/* Search Bar */
+.search {
+    display: flex;
+    align-items: center;
+    background-color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    width: 400px;
+}
+
+.search .icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 0.5rem;
+    color: var(--muted-fg);
+}
+
+.search input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--fg);
+    width: 100%;
+    font-size: 1rem;
+}
+
+.search input::placeholder {
+    color: var(--muted-fg);
+}
+
+/* Primary Button */
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--primary-fg);
+    border: none;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: var(--font-medium);
+    font-size: 0.9rem;
+    transition: opacity 0.2s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-primary img {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-primary span {
+    line-height: 1;
+}
+
+.subtitleArtis{
+    padding: 0px 0px 0px 20px !important
+}
+
+
+/*bagian about proj*/
+.about-proj {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 4rem 2rem;
+    position: relative;
+}
+
+.about-proj h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 2rem;
+}
+
+.desc-proj {
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    font-size: 1.2em;
+    line-height: 1.6;
+    color: var(--fg);
+    text-align: justify;
+}
+
+/*proj fitur*/
+.outer-fitur > h1{
+    text-align: center ;
+}
+.fitur-proj {
+    min-height: 60vh;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    grid-template-areas:
+        "fitur1 fitur2 fitur3"
+        "fitur4 fitur5 fitur6";
+}
+
+.fitur1 { grid-area: fitur1; }
+.fitur2 { grid-area: fitur2; }
+.fitur3 { grid-area: fitur3; }
+.fitur4 { grid-area: fitur4; }
+.fitur5 { grid-area: fitur5; }
+.fitur6 { grid-area: fitur6; }
+
+.fitur-proj > div {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    font-weight: var(--font-bold);
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.fitur-proj > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(200, 162, 85, 0.2);
+    border-color: var(--primary);
+}
+
+.fitur-proj > div::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(200, 162, 85, 0.1), 
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.fitur-proj > div:hover::before {
+    left: 100%;
+}
+
+/* DescFitur */
+.fitur-proj > div > div {
+    margin-top: 1rem;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: normal;
+    color: var(--fg);
+    line-height: 1.5;
+}
+
+/* desc tim */
+.outer-tim{
+    margin-bottom: 4em;
+}
+.outer-tim > h1{
+    text-align: center;
+}
+.tim-pengembang {
+    min-height: 60vh;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    grid-template-areas:
+        "cleon anchor kenneth"
+        "fadjar marco alfon";
+}
+.anchor{ grid-area: anchor; }
+.cleon { grid-area: cleon; }
+.kenneth { grid-area: kenneth; }
+.fadjar { grid-area: fadjar; }
+.marco { grid-area: marco; }
+.alfon { grid-area: alfon; }
+
+.anchor > img{
+    max-width: 100px;
+    max-height: 100px;
+    width: 500px;
+    height: 60px;
+}
+.tim-pengembang > div {
+    background: linear-gradient(135deg, var(--card) 0%, rgba(26, 44, 63, 0.5) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: var(--font-medium);
+    font-size: 1.1rem;
+    color: var(--fg);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.tim-pengembang > div::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.tim-pengembang > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(200, 162, 85, 0.2);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.tim-pengembang > div:hover::after {
+    transform: scaleX(1);
+}
+

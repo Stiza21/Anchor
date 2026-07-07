@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/css/collection.css}">
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+    <link rel="stylesheet" th:href="@{/css/Popup.css}">
+    <title>Collection List - Koleksi Lagu</title>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div th:replace="fragment/header.html :: header"></div>
+        
+        <div class="Collection-list-container">
+
+            <!-- Header Section -->
+            <div class="section-header">
+                <h2>All Collections</h2>
+                <a th:if="${peran == 'member'}" th:href="@{/collection/add}" class="btn-add-inline">
+                    <img src="/assets/icons/plusHijau.svg" class="add-icon" />
+                    <span>Add Collection</span>
+                </a>
+            </div>
+
+            <p class="Collection-count" th:text="${listKoleksi.size()} + ' Collections available'">67 Collections
+                available</p>
+
+            <!-- Collection Card Grid -->
+            <div class="Collections-grid">
+                <a th:each="koleksi : ${listKoleksi}" th:href="@{/collection/{id}(id=${koleksi.idKoleksi})}"
+                    class="Collection-card">
+                    <div class="Collection-image-container">
+                        <!-- If isFavorit = true, show heart icon as cover -->
+                        <img th:if="${koleksi.isFavorit}" class="item-image" th:src="@{/assets/icons/heartKuning.svg}"
+                            alt="Favorite Playlist">
+
+                        <!-- If isFavorit = false, show song cover or default music icon -->
+                        <img th:unless="${koleksi.isFavorit}" class="item-image"
+                            th:src="${koleksi.gambarLagu != null ? koleksi.getGambarBase64() : '/assets/icons/musicKuning.svg'}"
+                            th:alt="${koleksi.namaKoleksi}">
+                    </div>
+                    <div class="item-title" th:text="${koleksi.namaKoleksi}">Collection Title</div>
+                    <div class="item-subtitle" th:text="${koleksi.tanggalBuat.month +' ' + koleksi.tanggalBuat.year}">
+                        2024
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/collection.css" />
+    <link rel="stylesheet" href="/css/Style.css">
+    <link rel="stylesheet" href="/css/Detail.css">
+    <title>Collection Detail - Koleksi Lagu</title>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div th:replace="fragment/header.html :: header"></div>
+
+        <!-- DETAIL CONTENT -->
+        <div class="album-detail">
+            <div class="album-section">
+                <a th:href="@{/collection}" class="btn-back">
+                    <span>Back</span>
+                    <img th:src="@{/assets/icons/arrowKuning.svg}" alt="Back" class="back-icon" />
+                </a>
+
+                <div class="album-cover-large">
+                    <!-- If isFavorit = true, show heart icon as cover -->
+                    <img th:if="${koleksi.isFavorit}" class="item-image" th:src="@{/assets/icons/heartKuning.svg}"
+                        alt="Favorite Playlist">
+
+                    <!-- If isFavorit = false, show song cover or default music icon -->
+                    <img th:unless="${koleksi.isFavorit}" class="item-image"
+                        th:src="${koleksi.gambarLagu != null ? koleksi.getGambarBase64() : '/assets/icons/diskKuning.svg'}"
+                        th:alt="${koleksi.namaKoleksi}">
+                </div>
+
+                <div class="album-info">
+                    <p class="album-label">Collection</p>
+                    <h1 class="album-title-large" th:text="${koleksi.namaKoleksi}">Collection Name</h1>
+
+                    <div class="album-meta">
+                        <span th:text="${pengguna}">User Name</span>
+                        <span class="dot"></span>
+                        <span th:text="${koleksi.tanggalBuat.month+' '+koleksi.tanggalBuat.year}">2025</span>
+                        <span class="dot"></span>
+                        <span th:text="${listLagu.size() + ' songs'}">0 songs</span>
+                    </div>
+
+                    <button class="btn-del" onclick="confirmDeleteCollection()">
+                        <img class="del-icon" th:src="@{/assets/icons/sampahMerah.svg}">
+                        Remove Collection
+                    </button>
+                </div>
+            </div>
+
+            <!-- TRACKLIST -->
+            <div class="tracklist">
+                <div class="track-header">
+                    <div>#</div>
+                    <div>Title</div>
+                    <div class="track-header-center">Duration</div>
+                    <div class="track-header-center">Actions</div>
+                </div>
+
+                <!-- Empty State -->
+                <div th:if="${#lists.isEmpty(listLagu)}" class="empty-tracklist">
+                    <img th:src="@{/assets/icons/musicKuning.svg}" alt="No songs"
+                        style="width: 80px; opacity: 0.3; margin-bottom: 1rem;">
+                    <p style="color: var(--muted-fg); font-size: 1.1rem;">No songs in this collection yet</p>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Add songs to start building your collection</p>
+                </div>
+
+                <!-- Track List -->
+                <div class="track-item" th:each="lagu, iterStat : ${listLagu}">
+                    <div class="track-number" th:text="${iterStat.index + 1}">1</div>
+                    <div class="track-info">
+                        <div class="track-title" th:text="${lagu.judulLagu}">Song Title</div>
+                        <div class="track-artist" th:text="${lagu.namaArtis}">Artist Name</div>
+                    </div>
+                    <div class="track-duration" th:text="${lagu.getDurasiFormat()}">3:45</div>
+                    <div class="track-actions">
+                        <a th:href="@{/collection/{idKoleksi}/song/{idLagu}(idKoleksi=${koleksi.idKoleksi}, idLagu=${lagu.idLagu})}"
+                            class="btn-detail">
+                            See Detail
+                        </a>
+
+                        <button type="button" class="btn-remove"
+                            th:attr="data-id-lagu=${lagu.idLagu}, data-judul=${lagu.judulLagu}"
+                            onclick="confirmRemoveSong(this)">
+                            <img th:src="@{/assets/icons/sampahMerah.svg}" alt="Remove">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIMPLE NOTIFICATION - SUCCESS -->
+    <div th:if="${success}" class="alert-background" onclick="closeAlert(this)">
+        <div class="alert alert-success" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Success</h3>
+                <button class="alert-close-btn" onclick="closeAlert(this)" type="button">
+                    <!--                <img src="/assets/icons/plusBiruMuda.svg" style="rotate: 45deg">-->
+                    <img src="/assets/icons/plusBiruMuda.svg" style="rotate: 45deg">
+                </button>
+            </div>
+            <div class="alert-body">
+                <p th:text="${success}">Song successfully removed from collection!</p>
+            </div>
+            <div class="alert-footer">
+                <button class="alert-btn-close" onclick="closeAlert(this)" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIMPLE NOTIFICATION - ERROR -->
+    <div th:if="${error}" class="alert-background" onclick="closeAlert(this)">
+        <div class="alert alert-error" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Error</h3>
+                <button class="alert-close-btn" onclick="closeAlert(this)" type="button">
+                    <img src="/assets/icons/plusBiruMuda.svg" style="rotate: 45deg">
+                </button>
+            </div>
+            <div class="alert-body">
+                <p th:text="${error}">Failed to remove song from collection.</p>
+            </div>
+            <div class="alert-footer">
+                <button class="alert-btn-close" onclick="closeAlert(this)" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRMATION MODAL -->
+    <div id="confirmModal" class="alert-background" style="display: none;" onclick="closeConfirmModal()">
+        <div class="alert" onclick="event.stopPropagation()">
+            <div class="alert-header">
+                <h3>Confirm Action</h3>
+                <button class="alert-close-btn" onclick="closeConfirmModal()" type="button">
+                    <img src="/assets/icons/plusBiruMuda.svg" style="rotate: 45deg">
+                </button>
+            </div>
+            <div class="alert-body">
+                <p id="confirmMessage">Are you sure you want to remove this song?</p>
+            </div>
+            <div class="alert-footer">
+                <button class="btn-cancel" onclick="closeConfirmModal()" type="button">Cancel</button>
+                <button id="confirmButton" class="alert-btn-close" type="button">Confirm</button>
+            </div>
+        </div>
+    </div>
+    <script th:inline="javascript">
+        const idKoleksi = /*[[${koleksi.idKoleksi}]]*/ 0;
+
+        function closeAlert(element) {
+            const alertBackdrop = element.closest('.alert-background');
+            if (alertBackdrop) {
+                alertBackdrop.remove();
+            }
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function confirmRemoveSong(button) {
+            const idLagu = button.getAttribute('data-id-lagu');
+            const judulLagu = button.getAttribute('data-judul');
+
+            const modal = document.getElementById('confirmModal');
+            const message = document.getElementById('confirmMessage');
+            const confirmBtn = document.getElementById('confirmButton');
+
+            message.textContent = `Are you sure you want to remove "${judulLagu}" from this collection?`;
+
+            confirmBtn.onclick = function () {
+                removeSong(idLagu);
+            };
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function removeSong(idLagu) {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `/collection/${idKoleksi}/remove-song`;
+
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'idLagu';
+            input.value = idLagu;
+
+            form.appendChild(input);
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        // ✅ FIXED: Implement actual delete collection
+        function confirmDeleteCollection() {
+            const modal = document.getElementById('confirmModal');
+            const message = document.getElementById('confirmMessage');
+            const confirmBtn = document.getElementById('confirmButton');
+
+            message.textContent = 'Are you sure you want to delete this entire collection? This action cannot be undone.';
+
+            confirmBtn.onclick = function () {
+                deleteCollection();
+            };
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function deleteCollection() {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `/collection/${idKoleksi}/delete`;
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeConfirmModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+
+-- Query untuk mendapatkan 10 lagu terfavorit minggu ini
+-- SELECT
+--     s.id,
+--     s.title,
+--     al.title AS album_title,
+--     al.album_art_url,
+--     ar.name AS artist_name,
+--     COUNT(cs.id) AS favorite_count
+-- FROM songs s
+-- JOIN albums al ON s.album_id = al.id
+-- JOIN artists ar ON al.artist_id = ar.id
+-- JOIN collection_songs cs ON s.id = cs.song_id
+-- WHERE cs.added_at >= CURRENT_DATE - INTERVAL '7 days'
+-- GROUP BY s.id, s.title, al.title, al.album_art_url, ar.name
+-- ORDER BY favorite_count DESC
+-- LIMIT 10;
+
+-- Query untuk pencarian
+-- SELECT
+--     s.id,
+--     s.title AS song_title,
+--     al.title AS album_title,
+--     ar.name AS artist_name
+-- FROM songs s
+-- JOIN albums al ON s.album_id = al.id
+-- JOIN artists ar ON al.artist_id = ar.id
+-- WHERE s.title ILIKE '%keyword%'
+--    OR al.title ILIKE '%keyword%'
+--    OR ar.name ILIKE '%keyword%';
+
+-- Query untuk melihat koleksi user
+-- SELECT
+--     s.id,
+--     s.title,
+--     al.title AS album,
+--     ar.name AS artist
+-- FROM collection_songs cs
+-- JOIN collections c ON cs.collection_id = c.id
+-- JOIN songs s ON cs.song_id = s.id
+-- JOIN albums al ON s.album_id = al.id
+-- JOIN artists ar ON al.artist_id = ar.id
+-- WHERE c.user_id = 2 AND c.is_favorite = TRUE;

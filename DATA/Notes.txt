@@ -1,0 +1,1 @@
+untuk nama DB, w set dulu jadi 'mykoleksi'. klo mo beda ganti aj di local klian dan rename di application properties

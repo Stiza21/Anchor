@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anchor - Login</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <script th:src="@{/js/login.js}" defer></script>
+</head>
+
+<body>
+    <div class="page-login">
+        <a href="/" class="btn-back">
+            <img th:src="@{/assets/icons/arrowKuning.svg}" alt="logo_balik" class="btn-back-icon">
+            <span>Back</span>
+        </a>
+
+        <div class="main-content">
+            <div class="header">
+                <div class="logo">
+                    <div class="logo-main">
+                        <img th:src="@{/assets/icons/anchorKuning.svg}" alt="Anchor" class="logo-icon">
+                    </div>
+                </div>
+
+                <div class="title-group">
+                    <h1 class="title-main">Anchor</h1>
+                    <p class="title-sub">Music Collection</p>
+                </div>
+            </div>
+
+            <div class="card-login">
+                <div class="decor-border top">
+                    <img th:src="@{/assets/icons/kapalkuning.svg}" alt="Ship" class="decor-icon-small">
+                    <div class="decor-line"></div>
+                    <img th:src="@{/assets/icons/ombakKuning.svg}" alt="Waves" class="decor-icon-small">
+                </div>
+
+                <div class="login-header">
+                    <h2 class="login-title">Login</h2>
+                    <p class="login-subtitle">Please enter your credentials</p>
+                </div>
+
+                <form id="login-form" class="form-login" th:action="@{/login}" method="post">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <div class="input-wrapper">
+                            <img th:src="@{/assets/icons/emailKuning.svg}" alt="Mail" class="input-icon">
+                            <input id="email" name="email" type="email" class="form-input" data-state="default"
+                                placeholder="your@email.com" />
+                            <div class="input-status">
+                                <img th:src="@{/assets/icons/seruLingkarMerah.svg}"
+                                    class="status-icon error-icon hidden" alt="Error">
+                                <img th:src="@{/assets/icons/checklistHijau.svg}"
+                                    class="status-icon success-icon hidden" alt="Success">
+                            </div>
+                        </div>
+                        <p class="message-error hidden">
+                            <img th:src="@{/assets/icons/seruLingkarMerah.svg}" class="status-icon" alt="Error">
+                            <span class="message-text">Email cannot be empty</span>
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <img th:src="@{/assets/icons/gembokKuning.svg}" alt="Lock" class="input-icon">
+                            <input id="password" name="password" type="password" class="form-input" data-state="default"
+                                placeholder="Enter your password" />
+                            <div class="input-actions">
+                                <div class="input-status">
+                                    <img th:src="@{/assets/icons/seruLingkarMerah.svg}" alt="Error"
+                                        class="status-icon error-icon hidden">
+                                    <img th:src="@{/assets/icons/checklistHijau.svg}" alt="Success"
+                                        class="status-icon success-icon hidden">
+                                </div>
+                                <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                    <img th:src="@{/assets/icons/bukaMataKuning.svg}" alt="Show password"
+                                        class="password-icon show-icon">
+                                    <img th:src="@{/assets/icons/tutupMataKuning.svg}" alt="Hide password"
+                                        class="password-icon hide-icon hidden">
+                                </button>
+                            </div>
+                        </div>
+                        <p class="message-error hidden">
+                            <img th:src="@{/assets/icons/seruLingkarMerah.svg}" alt="Error" class="status-icon">
+                            <span class="message-text">Password cannot be empty</span>
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+
+                <div class="decor-border bottom">
+                    <div class="decor-line-center"></div>
+                </div>
+
+                <div class="link-register">
+                    <p>Don't have an account yet?
+                        <a class="btn-register" th:href="@{/register}">Register</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="ornament-bottom">
+                <div class="ornament-line left"></div>
+                <img th:src="@{/assets/icons/ombakKuning.svg}" alt="Waves" class="ornament-icon">
+                <div class="ornament-line right"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

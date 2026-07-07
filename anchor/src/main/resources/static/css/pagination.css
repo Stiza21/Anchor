@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+:root {
+    /* Typography */
+    --font-size: 16px;
+    --font-medium: 500;
+    --font-bold: 700;
+
+    /* Colors */
+    --bg: #0A0F14;
+    --fg: #9BBEC8;
+    --card: #1A2C3F;
+    --primary: #C8A255;
+    --primary-fg: #0A0F14;
+    --muted: #1A2C3F;
+    --muted-fg: #4F5862;
+    --border: #2A3F52;
+
+    /* Layout */
+    --radius: 0.625rem;
+    --sidebar-width: 16rem;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.5rem;
+    gap: 1rem;
+    width: 100%;
+}
+
+.page-box {
+    display: flex;
+    list-style: none;
+    gap: 0.5rem;
+}
+
+.page-box li {
+    display: block;
+    border: 1px solid var(--primary);
+    border-radius: 5px;
+}
+
+.page-box li a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: var(--font-medium);
+}
+.page-box li.active a {
+    background-color: var(--primary) ;
+    color: var(--bg);
+}

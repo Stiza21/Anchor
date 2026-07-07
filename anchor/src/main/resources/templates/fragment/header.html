@@ -1,0 +1,7 @@
+<!-- HEADER FRAGMENT -->
+<div class="header" th:fragment="header">
+    <a th:if="${peran == 'guest'}" th:href="@{/login}" class="btn-primary"><img
+            th:src="@{/assets/icons/LoginBiruTua.svg}" alt="Login Icon">Board</a>
+    <a th:if="${peran == 'member' or peran == 'admin'}" th:href="@{/logout}" class="btn-primary"><img
+            th:src="@{/assets/icons/logoutBiruTua.svg}" alt="Logout Icon"> Disembark</a>
+</div>

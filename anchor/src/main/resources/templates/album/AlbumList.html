@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/css/album.css}" />
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+    <link rel="stylesheet" th:href="@{/css/Popup.css}">
+
+    <title>Album List - Koleksi Lagu</title>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div th:replace="fragment/sidebar :: sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <!-- Header -->
+        <div th:replace="fragment/header.html :: header"></div>
+
+        <div class="album-list-container">
+
+            <!-- Header Section -->
+            <div class="section-header">
+                <h2>All Albums</h2>
+                <a th:if="${peran == 'admin'}" th:href="@{/album/add}" class="btn-add-inline">
+                    <img src="/assets/icons/plusHijau.svg" class="add-icon" />
+                    <span>Add Album</span>
+                </a>
+            </div>
+            <p class="album-count" th:text="${listAlbum.size()} + ' albums available'">67 albums available</p>
+
+            <!-- Album Card Grid -->
+            <div class="albums-grid">
+                <a th:each="album : ${listAlbum}" th:href="@{/album/{id}(id=${album.idAlbum})}" class="album-card">
+                    <div class="album-image-container">
+                        <img class="item-image"
+                            th:src="${album.sampulAlbum != null ? album.getGambarBase64() : '/assets/icons/diskKuning.svg'}"
+                            th:alt="${album.judulAlbum}">
+                    </div>
+                    <div class="item-title" th:text="${album.judulAlbum}">Album Title</div>
+                    <div class="item-subtitle" th:text="${album.namaartis}">Artist</div>
+                    <div class="item-meta" th:text="${album.tanggalrilis.year}">2024</div>
+                </a>
+            </div>
+
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>
